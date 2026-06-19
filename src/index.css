@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@theme {
+  /* Primary Navy Header */
+  --color-navy: #0A2540;
+  --color-navy-light: #0F3460;
+  --color-navy-dark: #061B2E;
+
+  /* Orange Accent System */
+  --color-accent: #F97316;
+  --color-accent-hover: #EA580C;
+  --color-accent-light: #FFF7ED;
+  --color-accent-ring: #FDBA74;
+
+  /* Text System */
+  --color-text-primary: #1F2937;
+  --color-text-secondary: #4B5563;
+  --color-text-muted: #6B7280;
+  --color-text-light: #9CA3AF;
+
+  /* Surface System */
+  --color-surface-bg: #F3F4F6;
+  --color-surface-card: #FFFFFF;
+  --color-surface-alt: #E5E7EB;
+
+  /* Legacy gold accent for microscopic details */
+  --color-accent-gold-500: #ca8a04;
+  --color-accent-gold-600: #a16207;
+
+  --font-sans: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F3F4F6;
+  }
+  body {
+    @apply antialiased font-sans overflow-x-hidden;
+    color: #1F2937;
+    background-color: #F3F4F6;
+  }
+}
+
+/* Custom 3D Tilt Utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Continuous Light Mesh Gradient Animation */
+@keyframes mesh-gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.mesh-gradient-bg {
+  background: radial-gradient(circle at 10% 20%, rgba(229, 231, 235, 0.4) 0%, transparent 45%),
+              radial-gradient(circle at 90% 80%, rgba(249, 115, 22, 0.03) 0%, transparent 45%),
+              radial-gradient(circle at 50% 50%, rgba(243, 244, 246, 1) 0%, rgba(229, 231, 235, 0.6) 100%);
+  background-size: 200% 200%;
+  animation: mesh-gradient 20s ease-in-out infinite;
+}
+
+/* Floating bobbing items */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1.5deg);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+@keyframes float-medium {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-1deg);
+  }
+}
+
+.animate-float-medium {
+  animation: float-medium 5s ease-in-out infinite;
+}
+
+/* Infinite marquee */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Glassmorphic Light Panel */
+.glass-panel {
+  @apply bg-white/70 backdrop-blur-md border border-gray-200/80;
+}
+
+.glass-panel-hover {
+  @apply hover:bg-white/90 hover:border-gray-300 hover:shadow-lg transition-all duration-300;
+}
+
+/* Organic Slow Blob Floating */
+@keyframes float-blob {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(50px, -70px) scale(1.1); }
+  66% { transform: translate(-40px, 40px) scale(0.9); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+.animate-float-blob {
+  animation: float-blob 40s infinite ease-in-out;
+}
+.animate-float-blob-reverse {
+  animation: float-blob 45s infinite ease-in-out reverse;
+}
