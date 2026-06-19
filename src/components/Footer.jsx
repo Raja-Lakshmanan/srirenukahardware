@@ -29,10 +29,9 @@ export default function Footer() {
               </div>
               <div className="flex flex-col">
                 <span className="text-xl font-extrabold tracking-tight text-white group-hover:text-[#F97316] transition-colors">
-                  ArchiFrost Labs
+                  Sri Renuka Hardware
                 </span>
                 <span className="text-xs text-gray-400 font-medium">
-                  அர்ச்சிஃப்ராஸ்ட் லேப்ஸ்
                 </span>
               </div>
             </a>
